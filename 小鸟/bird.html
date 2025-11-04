@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0,user-scalable=no">
+    <title>Document</title>
+</head>
+<style>
+    @keyframes bird {
+        0% {
+            background-image: url(./素材/bluebird-midflap.png);
+        }
+
+        50% {
+            background-image: url(./素材/bluebird-upflap.png);
+        }
+
+        100% {
+            background-image: url(./素材/bluebird-downflap.png);
+        }
+    }
+
+    @keyframes background_top {
+        0% {
+            background-position: 0 0;
+        }
+
+        100% {
+            background-position: -1000000% 0;
+        }
+    }
+
+    @keyframes endline {
+        0% {
+            background-image: url(./素材/9.png);
+        }
+
+        10% {
+            background-image: url(./素材/8.png);
+        }
+
+        20% {
+            background-image: url(./素材/7.png);
+        }
+
+        30% {
+            background-image: url(./素材/6.png);
+        }
+
+        40% {
+            background-image: url(./素材/5.png);
+        }
+
+        50% {
+            background-image: url(./素材/4.png);
+        }
+
+        60% {
+            background-image: url(./素材/3.png);
+        }
+
+        70% {
+            background-image: url(./素材/2.png);
+        }
+
+        80% {
+            background-image: url(./素材/1.png);
+        }
+
+        90% {
+            background-image: url(./素材/0.png);
+        }
+
+        100% {
+            background-image: url(./素材/0.png);
+        }
+    }
+
+    .bird {
+        width: 10vw;
+        height: 3.6vh;
+        animation: bird 1s linear 0s infinite;
+        background-size: contain;
+        background-repeat: no-repeat;
+        position: absolute;
+        /* top:40vh; */
+        left: 40vw;
+        z-index: 110;
+    }
+
+    body {
+        position: absolute;
+        background-image: url(./素材/background-night.png);
+        background-size: contain;
+        background-repeat: repeat-x;
+        width: 100vw;
+        height: 100vh;
+        margin: 0;
+        /* background-color:#000; */
+        /* animation: background_top 10000s linear 0s infinite; */
+        /* position:absolute; */
+    }
+
+    .all {
+        width: 100vw;
+        height: 100vh;
+        position: absolute;
+        z-index: 100;
+    }
+
+    .bottom_photo_box {
+        width: 10000vw;
+        height: 25vh;
+        position: absolute;
+        top: 80vh;
+        z-index: 102;
+    }
+
+    .top_photo {
+        background-image: url(./素材/background-night.png);
+        background-size: contain;
+        background-repeat: repeat-x;
+        width: 10000vw;
+        height: 80vh;
+        z-index: 101;
+        /* animation: background_top 10000s linear 0s infinite; */
+    }
+
+    .bottom_photo {
+        background-image: url(./素材/base.png);
+        background-size: contain;
+        background-repeat: repeat-x;
+        position: absolute;
+        width: 10000vw;
+        height: 25vh;
+        z-index: 102;
+        /* animation: background_top 3500000s linear 0s infinite; */
+    }
+
+    .floor1 {
+        background-image: url(./素材/message.png);
+        background-size: contain;
+        background-repeat: repeat-x;
+        width: 100vw;
+        height: 75vh;
+        position: absolute;
+    }
+
+    .floor2 {
+        width: 20vw;
+        height: 20vh;
+        position: absolute;
+        background-size: contain;
+        background-position: 50% 0;
+        background-repeat: no-repeat;
+        margin-left: 40vw;
+        margin-top: 40vh;
+        /* animation:endline 10s linear 0s; */
+    }
+
+    .floor3 {
+        position: absolute;
+        width: 10000vw;
+        height: 75vh;
+        /* background-image: url(./素材/pipe-green_down.png); */
+    }
+
+    .floor4 {
+        position: absolute;
+        width: 80vw;
+        height: 20vh;
+        background-image: url(./素材/gameover.png);
+        background-size: contain;
+        background-repeat: no-repeat;
+        top: 40vh;
+        left: 10vw;
+    }
+
+    .stop_bottom {
+        position: absolute;
+        background-image: url(./素材/pause.png);
+        background-size: contain;
+        /* z-index: 150; */
+        top: 1vh;
+        right: 1.6vw;
+        height: 5vh;
+        width: 10vw;
+        z-index: 150;
+    }
+
+    .begin_bottom {
+        position: absolute;
+        background-image: url(./素材/start.png);
+        background-size: contain;
+        /* z-index: 150; */
+        top: 1vh;
+        right: 1.6vw;
+        height: 5vh;
+        width: 10vw;
+        z-index: 150;
+    }
+
+    .stop_hear_buttom {
+        position: absolute;
+        background-image: url(./素材/sound-on.png);
+        background-size: contain;
+        /* z-index: 150; */
+        top: 6vh;
+        right: 1.6vw;
+        height: 5vh;
+        width: 10vw;
+        z-index: 250;
+    }
+
+    .begin_hear-buttom {
+        position: absolute;
+        background-image: url(./素材/sound-off.png);
+        background-size: contain;
+        /* z-index: 150; */
+        top: 6vh;
+        right: 1.6vw;
+        height: 5vh;
+        width: 10vw;
+        z-index: 250;
+    }
+
+    .end {
+        position: absolute;
+        /* top: 40vh; */
+        left: 10vw;
+        width: 80vw;
+        height: 23vh;
+        background-color: #979794;
+        z-index: 300;
+        border: 5px solid #c4c3c3;
+        border-radius: 5vw;
+    }
+
+    .word_box {
+        position: absolute;
+        background-color: rgb(107, 107, 106);
+        left: 1vw;
+        width: 78vw;
+        height: 15vh;
+        border: 0px solid black;
+        border-radius: 3vw;
+    }
+
+    .btn {
+        position: absolute;
+        /* background-color: #777774; */
+        left: 1vw;
+        width: 78vw;
+        top: 15.5vh;
+        height: 7vh;
+    }
+
+    .end_game {
+        position: absolute;
+        width: 25vw;
+        height: 6vh;
+        top: 0.5vh;
+        left: 26.5vw;
+        background: linear-gradient(to bottom, #f8f7f6, #c4c3c3);
+        border: 0px solid black;
+        border-radius: 3vw;
+    }
+
+    .again_game {
+        position: absolute;
+        width: 25vw;
+        height: 6vh;
+        top: 0.5vh;
+        left: 0.75vw;
+        background: linear-gradient(to bottom, #f8f7f6, #c4c3c3);
+        border: 0px solid black;
+        border-radius: 3vw;
+    }
+
+    .cancle {
+        position: absolute;
+        width: 25vw;
+        height: 6vh;
+        top: 0.5vh;
+        right: 0.75vw;
+        background: linear-gradient(to bottom, #f8f7f6, #c4c3c3);
+        border: 0px solid black;
+        border-radius: 3vw;
+    }
+
+    .word {
+        font-size: 2vh;
+        font-weight: 700;
+    }
+
+    .word1_box {
+        position: absolute;
+        left: 3vw;
+        top: -0.3vh;
+    }
+
+    .word2_box {
+        position: absolute;
+        left: 8vw;
+        top: -0.3vh;
+    }
+
+    .xian {
+        position: absolute;
+        width: 78vw;
+        height: 0.3vh;
+        top: 7.5vh;
+        background-color: #c4c3c339;
+    }
+
+    .word_box1 {
+        position: absolute;
+        /* background-color: antiquewhite; */
+        top: 0vh;
+        left: 7vw;
+        width: 77vw;
+        height: 5vh;
+    }
+
+    .word_box2 {
+        position: absolute;
+        /* background-color: antiquewhite; */
+        width: 77vw;
+        top: 8vh;
+        left: 7vw;
+        height: 5vh;
+    }
+
+    .word2 {
+        font-size: 2.5vh;
+        font-weight: 700;
+    }
+</style>
+
+<body>
+    <div class="all">
+        <div class="bird">
+        </div>
+        <div class="top_photo">
+        </div>
+        <div class="bottom_photo_box">
+            <div class="bottom_photo">
+            </div>
+        </div>
+    </div>
+    <div class="floor1">
+    </div>
+    <div class="floor2">
+    </div>
+    <div class="floor3">
+    </div>
+    <div class="floor4">
+    </div>
+    <div class="stop_bottom">
+    </div>
+    <div class="stop_hear_buttom">
+    </div>
+    <div class="hear">
+        <audio id="wing">
+            <source src="./素材/wing.ogg">
+        </audio>
+        <audio id="die">
+            <source src="./素材/die.ogg">
+        </audio>
+        <audio id="hit">
+            <source src="./素材/hit.ogg">
+        </audio>
+        <audio id="point">
+            <source src="./素材/point.ogg">
+        </audio>
+        <audio id="swoosh">
+            <source src="./素材/swoosh.ogg">
+        </audio>
+    </div>
+    <div class="end">
+        <div class="btn">
+            <div class="end_game">
+                <div class="word1_box">
+                    <p class="word">
+                        退出游戏
+                    </p>
+                </div>
+            </div>
+            <div class="again_game">
+                <div class="word1_box">
+                    <p class="word">
+                        再来一局
+                    </p>
+                </div>
+            </div>
+            <div class="cancle">
+                <div class="word2_box">
+                    <p class="word">
+                        取消
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="word_box">
+            <div class="word_box1">
+                <p class="word2">
+                    得分
+                </p>
+            </div>
+            <div class="xian">
+            </div>
+            <div class="word_box2">
+                <p class="word" id="all_word">
+                </p>
+            </div>
+        </div>
+    </div>
+    <script>
+        var nums=[0];
+        var bird_top, bird_bottom;
+        var hear = 1;
+        // z-index的100到200是游戏，100以下是隐藏画面，200之上时独立显示画面
+        // 获取floor4并设置zindx属性
+        // 获取again按钮并引入相应功能
+        var again = document.getElementsByClassName("again_game")[0];
+        var end = document.getElementsByClassName("end")[0];
+        end.style.top = "1000vh";
+        var bird = document.getElementsByClassName("bird")[0];
+        again.addEventListener("click", function () {
+            bird.style.top = "40vh";
+            floor4.style.zIndex = 6;
+            game()
+            end.style.top = "-1000vh";
+        })
+        var end1=document.getElementsByClassName("end_game")[0];
+        end1.addEventListener("click",function(){
+            window.close();
+        })
+        var cs=document.getElementsByClassName("cancle")[0];
+        cs.addEventListener("click",function(){
+            end.style.top = "1000vh";
+        })
+        // 设置声音按钮引入循环算法
+
+        function on_and_off() {
+            window.hear = 0;
+            stop_hear_buttom.remove();
+            // 生成begin——hear按钮
+            var begin_hear_buttom = document.createElement("div");
+            var begin_hear_buttom_class = document.createAttribute("class");
+            begin_hear_buttom_class.value = "begin_hear-buttom";
+            begin_hear_buttom.setAttributeNode(begin_hear_buttom_class);
+            var body = document.getElementsByTagName("body")[0];
+            body.appendChild(begin_hear_buttom);
+            begin_hear_buttom.addEventListener("click", function () {
+                window.hear = 1;
+                // console.log(hear);
+                begin_hear_buttom.remove()
+                // 生成stop——hear按钮
+                var stop_hear_buttom_class = document.createAttribute("class");
+                stop_hear_buttom_class.value = "stop_hear_buttom";
+                stop_hear_buttom = document.createElement("div");
+                stop_hear_buttom.setAttributeNode(stop_hear_buttom_class);
+                body.appendChild(stop_hear_buttom);
+                stop_hear_buttom.addEventListener("click", on_and_off);
+            })
+        }
+        var stop_hear_buttom = document.getElementsByClassName("stop_hear_buttom")[0];
+        stop_hear_buttom.addEventListener("click", on_and_off);
+        var floor4 = document.getElementsByClassName("floor4")[0];
+        floor4.style.zIndex = 6;
+        //  获取开始页面
+        var floor_index = 200;
+        var floor1 = document.getElementsByClassName("floor1")[0]
+        floor1.style.zIndex = floor_index;
+        // 设置点击按钮
+        var on = 0;
+        floor1.addEventListener("click", function () {
+            floor1.style.zIndex = -22;
+            // 设置倒计时
+            var floor2 = document.getElementsByClassName("floor2")[0];
+            floor2.style.zIndex = 201;
+            floor2.style.animation = "endline 10s linear 0s";
+            // 设置倒计时声音
+            var swoosh = document.getElementById("swoosh");
+            if (hear === 1) {
+                swoosh.currentTime = 0;
+                swoosh.play();
+            }
+            var number_hear = setInterval(function () {
+                if (hear === 1) {
+                    swoosh.currentTime = 0;
+                    swoosh.play();
+                }
+                else {
+                    swoosh.currentTime = 0;
+                    swoosh.pause();
+                }
+            }, 1000)
+            setTimeout(function () {
+                clearInterval(number_hear);
+            }, 9000)
+            // 开始游戏
+            setTimeout(game, 10000)
+            setTimeout(function () {
+                floor2.style.zIndex = 3;
+            }, 10000);
+        })
+
+        // 游戏部分
+        function game() {
+            // 设置游戏背景音乐
+            var wing = document.getElementById("wing");
+            var game_background_music = setInterval(function () {
+                if (hear === 1) {
+                    wing.currentTime = 0;
+                    wing.play();
+                }
+                else {
+                    wing.currentTime = 0;
+                    wing.pause();
+                }
+            }, 300);
+            // 获取暂停按钮并设置点击事件暂停全图
+            // 防止按钮切换无法读取新出现的,现设置重复读取
+
+            var stop_bottom = document.getElementsByClassName("stop_bottom")[0];
+            function stop_and_begin() {
+                top_photo.style.animation = "";
+                bottom_photo.style.animation = "";
+                clearInterval(pipe_move);
+                clearInterval(bird_move);
+                stop_bottom.remove();
+                // 创建开始按钮
+                var begin_bottom = document.createElement("div");
+                var begin_bottom_class = document.createAttribute("class");
+                begin_bottom_class.value = "begin_bottom";
+                begin_bottom.setAttributeNode(begin_bottom_class);
+                var body = document.getElementsByTagName("body")[0];
+                body.appendChild(begin_bottom);
+                // stop=1;
+                begin_bottom.addEventListener("click", function () {
+                    top_photo.style.animation = "background_top 2930000s linear 0s infinite";
+                    bottom_photo.style.animation = "background_top 2930000s linear 0s infinite";
+                    pipe_move = setInterval(function () {
+                        var pipe1s = document.getElementsByClassName("pipe1");
+                        var pipe2s = document.getElementsByClassName("pipe2")
+                        for (var i = 0; i <= 150; i += 1) {
+                            a[i] -= 0.2;
+                            pipe1s[i].style.left = a[i] + "vw";
+                            pipe2s[i].style.left = a[i] + "vw";
+                        }
+                    }, 0.1)
+                    bird_move = setInterval(function () {
+                        if (is_press == 1) {
+                            y -= 0.2;
+                            bird.style.top = y + "vh";
+                            bird.style.transform = "rotate(-30deg)"
+                        }
+                        else {
+                            y += 0.2;
+                            bird.style.top = y + "vh";
+                            bird.style.transform = "rotate(30deg)"
+                        }
+                    }, 1)
+                    begin_bottom.remove();
+                    // 创建暂停按钮
+                    stop_bottom = document.createElement("div")
+                    var stop_bottom_class = document.createAttribute("class");
+                    stop_bottom_class.value = "stop_bottom";
+                    stop_bottom.setAttributeNode(stop_bottom_class);
+                    body.appendChild(stop_bottom);
+                    stop_bottom.addEventListener("click", stop_and_begin)
+                })
+            }
+            // var stop=0;
+            // stop_bottom.style.zIndex = 150;
+            stop_bottom.addEventListener("click", stop_and_begin)
+
+
+            // 获取鸟
+            var bird = document.getElementsByClassName("bird")[0];
+            // 获取全图长按事件
+            var is_press = 0;
+            var click_body = document.getElementsByTagName("body")[0]
+            click_body.addEventListener("touchstart", function () {
+                is_press = 1;
+            })
+            click_body.addEventListener("touchend", function () {
+                is_press = 0;
+            })
+            // 获取floor3
+            var floor3 = document.getElementsByClassName("floor3")[0]
+            floor3.style.zIndex = "103"
+            // 生成随机数有序链表
+            var random = [27.5];
+            for (var i = 1; i <= 320; i += 1) {
+                random.push(Math.random() * 45 + 10);
+            }
+            // 生成柱子并以有序链表形式存储柱子的y坐标
+            var a = [100];
+            for (var i = 150; i <= 10000; i += 50) {
+                a.push(i);
+            }
+            for (var j = 0; j <= 150; j += 1) {
+                // 设置class方便计时器获取
+                var atb1 = document.createAttribute("class")
+                atb1.value = "pipe1"
+                var atb2 = document.createAttribute("class")
+                atb2.value = "pipe2"
+                // 上方
+                var stick1 = document.createElement("div");
+                stick1.style.position = "absolute";
+                stick1.style.left = a[j] + "vw";
+                stick1.style.top = "0vh";
+                stick1.style.width = "10vw";
+                stick1.style.height = random[j] + "vh";
+                stick1.style.backgroundImage = "url(./素材/pipe-green_up.png)";
+                // stick.style.backgroundColor="red"
+                // 中间间隔为15
+                // 10到55
+                stick1.style.backgroundSize = "100% 100%";
+                stick1.style.backgroundRepeat = "no-repeat";
+                stick1.style.backgroundPosition = "center top";
+                stick1.style.zIndex = 103;
+                floor3.appendChild(stick1);
+                stick1.setAttributeNode(atb1);
+
+                // 下方
+                var stick2 = document.createElement("div");
+                stick2.style.position = "absolute";
+                stick2.style.left = a[j] + "vw";
+                stick2.style.bottom = "-5vh";
+                stick2.style.width = "10vw";
+                stick2.style.height = (65 - random[j]) + "vh";
+                stick2.style.backgroundImage = "url(./素材/pipe-green_down.png)";
+                // stick.style.backgroundColor="red"
+                stick2.style.backgroundSize = "100% 100%";
+                stick2.style.backgroundRepeat = "no-repeat";
+                stick2.style.backgroundPosition = "center bottom";
+                stick2.style.zIndex = 103;
+                floor3.appendChild(stick2);
+                stick2.setAttributeNode(atb2);
+            }
+            // 柱子移动
+            // 建造柱子移动函数
+            var pipe_move = setInterval(function () {
+                var pipe1s = document.getElementsByClassName("pipe1");
+                var pipe2s = document.getElementsByClassName("pipe2")
+                for (var i = 0; i <= 150; i += 1) {
+                    a[i] -= 0.2;
+                    pipe1s[i].style.left = a[i] + "vw";
+                    pipe2s[i].style.left = a[i] + "vw";
+                }
+            }, 0.1)
+            // 柱子碰撞识别
+            // var number = 0;
+            var bird_right = 50;
+            var bird_left = 40;
+            // 检测小鸟位置
+            var r=setInterval(function () {
+                window.bird_top = 80 - y;
+                window.bird_bottom = 80 - y - 3.6;
+            }, 1)
+            // 判断小鸟和柱子位置关系
+            var point = document.getElementById("point");
+            var h = setInterval(function () {
+                for (var i = 0; i <= 150; i += 1) {
+                    if (a[i] > 100) {
+                        break;
+                    }
+                    else if (a[i] < 0) {
+                        continue;
+                    }
+                    else if ((bird_right > a[i]) && (bird_left < a[i] + 10)) {
+                        if (bird_top < 82 - random[i] && bird_bottom > 58 - random[i]) {
+                            // number += 1;
+                            // console.log(number);
+                            point.currentTime = 0;
+                            if (hear === 1) {
+                                point.play();
+                            }
+                        }
+                        else {
+                            poon = 1;
+                            clearInterval(h)
+                        }
+                    }
+                }
+            })
+            // 设置动画开场
+            // click_body.style.animation="background_top 10000s linear 0s infinite";
+            var top_photo = document.getElementsByClassName("top_photo")[0];
+            top_photo.style.animation = "background_top 2930000s linear 0s infinite";
+            var bottom_photo = document.getElementsByClassName("bottom_photo")[0];
+            bottom_photo.style.animation = "background_top 2930000s linear 0s infinite";
+            // 添加bird的style top样式
+            var y = 40;
+            bird.style.top = y + "vh";
+            // 1毫秒为单位设置重力与上升
+            var bird_move = setInterval(function () {
+                if (is_press == 1) {
+                    y -= 0.15;
+                    bird.style.top = y + "vh";
+                    bird.style.transform = "rotate(-30deg)"
+                }
+                else {
+                    y += 0.15;
+                    bird.style.top = y + "vh";
+                    bird.style.transform = "rotate(30deg)"
+                }
+            }, 1)
+            // 1毫秒为单位检测柱子和地面天空碰撞
+            var poon = 0
+            var u=setInterval(function () {
+                if (y < 0) {
+                    y = 0;
+                    poon = 1
+                }
+                else if (y > 80 - 3.6) {
+                    y = 80 - 3.6;
+                    poon = 1;
+                }
+            })
+            // 1毫秒为单位检测碰撞属性是否触发
+            var l=setInterval(function () {
+                if (poon === 1) {
+                    setTimeout(function () {
+                        floor4.style.zIndex = 202;
+                    }, 400)
+                    clearInterval(h); 
+                    clearInterval(bird_move); 
+                    clearInterval(pipe_move); 
+                    clearInterval(die_hear); 
+                    clearInterval(game_background_music); 
+                    clearInterval(l);
+                    clearInterval(u);
+                    clearInterval(r);
+                    floor3.innerHTML=" ";
+                    top_photo.style.animation = "";
+                    bottom_photo.style.animation = "";
+                    // 设置结算页面
+                    for(var i=0;i<=150;i+=1){
+                        if(a[i]>50){
+                            nums.push(i-1);
+                            console.log(nums);
+                            break;
+                        }
+                    }
+                    var len=nums.length;
+                    var last_this=String(nums[len-1]);
+                    var max=nums[len-1];
+                    for(var i=0;i<=len-1;i+=1){
+                       if(nums[i]>max){
+                        max=nums[i];
+                       }
+                    }
+                    var last_all=String(max);
+                    var word_all="本次得分："+last_this+"，最高得分："+last_all;
+                    var word22=document.getElementById("all_word")
+                    var js_word=document.createTextNode(word_all);
+                    word22.innerHTML=" ";
+                    word22.appendChild(js_word);
+                    setTimeout(function () {
+                        end.style.top = "40vh";
+                    }, 1000)
+                }
+            }, 1)
+            // 碰撞属性音效
+            var die = document.getElementById("die");
+            var hit = document.getElementById("hit");
+            var die_hear = setInterval(function () {
+                if (hear === 1) {
+                    if (poon === 1) {
+                        hit.currentTime = 0;
+                        hit.play()
+                        setTimeout(function () {
+                            die.currentTime = 0;
+                            die.play()
+                        }, 400)
+                    }
+                }
+
+            }, 1)
+        }
+    </script>
+</body>
+
+</html>
